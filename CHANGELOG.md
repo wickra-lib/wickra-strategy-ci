@@ -21,6 +21,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   wickra-lib-tagger app, installed on this repository alone and scoped to
   `contents` and `workflows` write. v0.2.3 changed only the pipeline, so `@v0`
   ran the same action code meanwhile.
+- **Moving `@v0` no longer starts a release.** The release workflow ran on
+  every `v*` tag, the major tag included; it now runs on a full `vX.Y.Z` tag
+  only, and its ref check asks for the same.
 
 ## [0.2.3] - 2026-11-27
 

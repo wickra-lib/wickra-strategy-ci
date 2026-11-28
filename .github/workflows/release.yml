@@ -2,7 +2,9 @@ name: Release
 
 on:
   push:
-    tags: ["v*"]
+    # A full version only: the major tag (@v0) is a v* tag too, and the
+    # major-tag job's app token, unlike GITHUB_TOKEN, starts workflows.
+    tags: ["v*.*.*"]
   workflow_dispatch:
 
 # Least-privilege default for the auto-injected GITHUB_TOKEN. The publish jobs
@@ -59,9 +61,9 @@ jobs:
           set -euo pipefail
           # The ref, not the ref name: a branch called v1 would pass a name test.
           case "${GITHUB_REF}" in
-            refs/tags/v[0-9]*) ;;
+            refs/tags/v[0-9]*.[0-9]*.[0-9]*) ;;
             *)
-              echo "::error::release runs from a v* tag only; got '${GITHUB_REF}'."
+              echo "::error::release runs from a vX.Y.Z tag only; got '${GITHUB_REF}'."
               exit 1
               ;;
           esac
