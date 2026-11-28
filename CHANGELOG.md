@@ -12,6 +12,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   now runs on a draft and fails there; skipped, it counted as passed and let
   auto-merge merge a draft the moment it was marked ready, before its CI ran.
 
+### Fixed
+
+- **The `@v0` major tag follows every release again.** The release workflow
+  moved it with the job's own `GITHUB_TOKEN`, which GitHub refuses for any ref
+  update onto a commit that changed a workflow file; v0.2.3 changed eight, so
+  `@v0` stayed on v0.2.2 with a 403. The move now uses a token of the
+  wickra-lib-tagger app, installed on this repository alone and scoped to
+  `contents` and `workflows` write. v0.2.3 changed only the pipeline, so `@v0`
+  ran the same action code meanwhile.
+
 ## [0.2.3] - 2026-11-27
 
 A release of the build and release pipeline; the library code is unchanged.

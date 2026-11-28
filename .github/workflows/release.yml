@@ -1279,16 +1279,30 @@ jobs:
     timeout-minutes: 15
     needs: publish-release
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    # The job's own GITHUB_TOKEN does nothing: GitHub refuses it any ref update
+    # onto a commit that changed .github/workflows/ (it can never hold the
+    # `workflows` permission), which is how v0.2.3 left @v0 on v0.2.2 with a 403.
+    permissions: {}
     steps:
+      # A token of the wickra-lib-tagger app, installed on this repository alone
+      # and scoped here to the two permissions the move needs. Moving a ref makes
+      # no commit, so there is nothing to sign.
+      - name: Mint a token that may move a tag across workflow changes
+        id: tag-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ secrets.WICKRA_TAGGER_CLIENT_ID }}
+          private-key: ${{ secrets.WICKRA_TAGGER_PRIVATE_KEY }}
+          repositories: wickra-strategy-ci
+          permission-contents: write
+          permission-workflows: write
       # Moving a ref needs no working tree and no git credentials: the API does
       # it directly. This was the one checkout in the repository that kept the
       # token in the runner's git config for the whole job, and it kept it only
       # to run a single `git push`.
       - name: Move the major tag to the release commit
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.tag-token.outputs.token }}
         shell: bash
         run: |
           set -euo pipefail
