@@ -109,6 +109,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
 - **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
+- **Go API page:** <https://strategy-ci.wickra.org/api/go>
 - **Runnable example:** [`examples/go/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/go)
 
 - The main project: <https://github.com/wickra-lib/wickra-strategy-ci>

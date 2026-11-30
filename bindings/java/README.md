@@ -100,6 +100,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
 - **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
+- **Java API page:** <https://strategy-ci.wickra.org/api/java>
 - **Runnable example:** [`examples/java/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/java)
 
 - The main project: <https://github.com/wickra-lib/wickra-strategy-ci>

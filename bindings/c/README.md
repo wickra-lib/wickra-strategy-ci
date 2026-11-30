@@ -178,6 +178,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
 - **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
+- **C and C++ API page:** <https://strategy-ci.wickra.org/api/c>
 - **Runnable example:** [`examples/c/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/c)
 
 - The main project: <https://github.com/wickra-lib/wickra-strategy-ci>
