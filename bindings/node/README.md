@@ -95,6 +95,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
 - **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
+- **Node.js API page:** <https://strategy-ci.wickra.org/api/node>
 - **Runnable example:** [`examples/node/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/node)
 
 - The main project: <https://github.com/wickra-lib/wickra-strategy-ci>

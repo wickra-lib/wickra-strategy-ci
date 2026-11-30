@@ -89,6 +89,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
 - **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
+- **Python API page:** <https://strategy-ci.wickra.org/api/python>
 - **Runnable example:** [`examples/python/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/python)
 
 - The main project: <https://github.com/wickra-lib/wickra-strategy-ci>

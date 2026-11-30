@@ -88,6 +88,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
 - **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
+- **WebAssembly API page:** <https://strategy-ci.wickra.org/api/wasm>
 - **Runnable example:** [`examples/wasm/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/wasm)
 
 - The main project: <https://github.com/wickra-lib/wickra-strategy-ci>

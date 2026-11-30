@@ -38,6 +38,8 @@ is the test harness for the deterministic
 a strategy through the engine, pins the resulting `BacktestReport`, and fails
 the build when the numbers drift.
 
+**Site:** [strategy-ci.wickra.org](https://strategy-ci.wickra.org) — install per language, API pages, benchmarks · **Core docs:** [docs.wickra.org](https://docs.wickra.org) — the indicator catalogue the products share.
+
 ```bash
 # Run a directory of strategy tests against a directory of OHLCV data.
 # Exits non-zero the moment a report drifts, so CI fails on it.

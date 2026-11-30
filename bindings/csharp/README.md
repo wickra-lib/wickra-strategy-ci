@@ -31,8 +31,8 @@ selected automatically. There is nothing to compile. Targets .NET 8 and later.
 
 **What is in this directory.** | Path | What it is |
 |------|------------|
-| [`WickraStrategyCi/`](WickraStrategyCi/) | The library. Its [`README.md`](WickraStrategyCi/README.md) is the package description NuGet renders — usage, the resolver, the command protocol. |
-| [`WickraStrategyCi.Tests/`](WickraStrategyCi.Tests/) | The test suite: the session surface, the golden corpus, and the cross-language check against `golden/expected/`. |
+| [`WickraStrategyCi/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/bindings/csharp/WickraStrategyCi) | The library. This README is the package description NuGet renders — usage, the resolver, the command protocol. |
+| [`WickraStrategyCi.Tests/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/bindings/csharp/WickraStrategyCi.Tests) | The test suite: the session surface, the golden corpus, and the cross-language check against `golden/expected/`. |
 
 The two READMEs are deliberately different documents. This one is the landing
 page for someone browsing the repository; the one beside the `.csproj` is
@@ -68,8 +68,8 @@ Domain errors — an unknown command, a malformed test — come back in-band as
 `{"ok":false,...}` rather than as exceptions, because they are data about the
 request. An exception means the call itself could not be made.
 
-See [`docs/TESTS.md`](../../docs/TESTS.md) for the command envelope and
-[`../../README.md`](../../README.md) for the project overview.
+See [`docs/TESTS.md`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/TESTS.md) for the command envelope and
+the [repository README](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/README.md) for the project overview.
 
 ## Benchmark
 
@@ -86,6 +86,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
 - **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
+- **C# API page:** <https://strategy-ci.wickra.org/api/csharp>
 - **Runnable example:** [`examples/csharp/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/csharp)
 
 Wickra Strategy-CI ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any

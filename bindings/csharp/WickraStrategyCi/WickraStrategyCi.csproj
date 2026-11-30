@@ -14,7 +14,7 @@
     <Authors>kingchenc</Authors>
     <Description>Test your trading strategies in CI for .NET over the Wickra C ABI: golden-pin a strategy's backtest report, assert tolerances and invariant properties, and fuzz-test against seeded data perturbations.</Description>
     <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/wickra-lib/wickra-strategy-ci</PackageProjectUrl>
+    <PackageProjectUrl>https://strategy-ci.wickra.org</PackageProjectUrl>
     <RepositoryUrl>https://github.com/wickra-lib/wickra-strategy-ci</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>trading;backtest;testing;regression;determinism;ffi;native</PackageTags>
