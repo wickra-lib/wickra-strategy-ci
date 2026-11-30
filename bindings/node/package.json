@@ -21,7 +21,7 @@
   "bugs": {
     "url": "https://github.com/wickra-lib/wickra-strategy-ci/issues"
   },
-  "homepage": "https://github.com/wickra-lib/wickra-strategy-ci",
+  "homepage": "https://strategy-ci.wickra.org",
   "files": [
     "index.js",
     "index.d.ts",
