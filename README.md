@@ -47,7 +47,7 @@ wickra-strategy-ci bless tests/ --data data/
 
 ## Status
 
-**0.2.3 — the current release.** Golden, property and fuzz tests, the CLI, the
+**0.2.4 — the current release.** Golden, property and fuzz tests, the CLI, the
 GitHub Action and all ten languages work. The JSON of a test file is versioned
 with the crate. Verifiable report hashes are the largest open item on the
 [ROADMAP.md](ROADMAP.md).
@@ -132,7 +132,7 @@ wickra-strategy-ci bless tests/ --data data/    # re-pin after an intended chang
 Run your strategy tests on every push — a failing test fails the workflow:
 
 ```yaml
-- uses: wickra-lib/wickra-strategy-ci@v0.2.3
+- uses: wickra-lib/wickra-strategy-ci@v0.2.4
   with:
     tests: tests/
     data: data/

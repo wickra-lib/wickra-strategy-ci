@@ -1163,7 +1163,7 @@ dependencies = [
 
 [[package]]
 name = "strategy-ci-bench"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "codspeed-criterion-compat",
  "serde_json",
@@ -1391,7 +1391,7 @@ checksum = "3cbff8e9a1d8a87ce3206db66056181f70b833645219c7cc2a77abb00a083663"
 
 [[package]]
 name = "wickra-strategy-ci-c"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "serde_json",
  "wickra-strategy-ci-core",
@@ -1399,7 +1399,7 @@ dependencies = [
 
 [[package]]
 name = "wickra-strategy-ci-cli"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "clap",
  "serde_json",
@@ -1408,7 +1408,7 @@ dependencies = [
 
 [[package]]
 name = "wickra-strategy-ci-core"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "proptest",
  "rand 0.10.4",
@@ -1422,7 +1422,7 @@ dependencies = [
 
 [[package]]
 name = "wickra-strategy-ci-example"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "serde_json",
  "wickra-strategy-ci-core",
@@ -1430,7 +1430,7 @@ dependencies = [
 
 [[package]]
 name = "wickra-strategy-ci-node"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "napi",
  "napi-build",
@@ -1440,7 +1440,7 @@ dependencies = [
 
 [[package]]
 name = "wickra-strategy-ci-python"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "pyo3",
  "wickra-strategy-ci-core",
@@ -1448,7 +1448,7 @@ dependencies = [
 
 [[package]]
 name = "wickra-strategy-ci-wasm"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "getrandom 0.2.17",
  "wasm-bindgen",
