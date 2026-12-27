@@ -1,9 +1,9 @@
 # Wickra Strategy-CI — C / C++ examples
 
-The Wickra Strategy-CI C ABI is a single shared/static library plus a generated header
-([`bindings/c/include/wickra_strategy_ci.h`](../../bindings/c/include/wickra_strategy_ci.h)). Any C-capable
-language links against the same artifact; these examples show the plain-C path
-and, through [`wickra_strategy_ci.hpp`](../../bindings/c/include/wickra_strategy_ci.hpp), the C++ one.
+The same golden test twice. `run.c` sizes the answer buffer with one call, fills it
+with a second and frees it by hand; `run.cpp` leaves that to
+[`wickra_strategy_ci.hpp`](../../bindings/c/include/wickra_strategy_ci.hpp), whose
+`command` returns a `std::string`.
 
 ## Build the library
 
@@ -13,15 +13,7 @@ From the workspace root:
 cargo build -p wickra-strategy-ci-c --release
 ```
 
-This produces, in `target/release/`:
-
-| Platform | Shared library | Link target |
-|----------|----------------|-------------|
-| Linux    | `libwickra_strategy_ci.so`     | `-lwickra_strategy_ci` |
-| macOS    | `libwickra_strategy_ci.dylib`  | `-lwickra_strategy_ci` |
-| Windows (MSVC) | `wickra_strategy_ci.dll` | `wickra_strategy_ci.dll.lib` (import lib) |
-
-A static library (`libwickra_strategy_ci.a` / `wickra_strategy_ci.lib`) is emitted alongside.
+`target/release/` is where the CMake project and the commands below look for it.
 
 ## Build and run the examples
 
@@ -53,7 +45,7 @@ gcc examples/c/run.c -I bindings/c/include target/release/wickra_strategy_ci.dll
 
 ## Usage shape
 
-Every call follows the same handle discipline: construct from a spec JSON, drive
-with command JSON, read the response, free the handle exactly once. `wickra_strategy_ci.h` is
-the whole contract; the C++ header, where one ships, wraps the handle in a
-move-only RAII type. See [`bindings/c/README.md`](../../bindings/c/README.md).
+One session, any number of commands: `bless` returns the test with its report
+pinned, and that string goes back in as the `test` of `run_test`. `ctest` also
+runs `golden_test.c`, which does it for the repository's own corpus. The return
+codes are in [`bindings/c/README.md`](../../bindings/c/README.md).

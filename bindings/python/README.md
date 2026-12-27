@@ -13,19 +13,15 @@
 
 **Jest for trading strategies — for Python. `pip install wickra-strategy-ci` — prebuilt wheels for Linux, macOS and Windows, nothing to compile.**
 
-Python bindings for the Wickra Strategy-CI test runner, built with
-[PyO3](https://pyo3.rs/) and [maturin](https://www.maturin.rs/). A `Session`
-drives the deterministic core over a JSON boundary, so the result is
-byte-identical to every other Wickra Strategy-CI binding.
+Call it from pytest: `Session` backtests a strategy over the candles of your
+fixture, compares the report with the one pinned in the test file, and checks the
+properties you ask for.
 
 ## Install
 
 ```bash
-pip install wickra-strategy-ci
+pip install wickra-strategy-ci     # CPython 3.9 or newer; no other package comes along
 ```
-
-Pre-built wheels ship for Linux, macOS and Windows — there is nothing to
-compile and no C library to track down.
 
 ### Building from this repository (contributors)
 
@@ -57,12 +53,10 @@ assert result["passed"]
 
 ### Surface
 
-- **`Session()`** — a stateless test session; tests and data are passed with each
-  command.
-- **`Session.command(cmd_json) -> str`** — run a command envelope
-  (`{"cmd":"...", ...}`) and return the response JSON. Commands: `run_test`,
-  `bless`, `run_suite`, `list`, `version`.
-- **`Session.version() -> str`** and **`__version__`** — the crate version.
+- **`Session().command(cmd_json)`** takes `json.dumps(...)` and returns a string for
+  `json.loads`. `run_test` checks one test, `run_suite` a list of them, `bless`
+  returns the test with its report pinned, `list` names the ids.
+- **`__version__`**, `Session().version()` and the `version` command agree.
 
 The `test`/`tests` carry an opaque `StrategySpec` sub-JSON forwarded verbatim to
 the backtest engine; internal errors come back as an `{"ok": false, "error": ...}`
@@ -70,34 +64,20 @@ response, not as an exception.
 
 ### Determinism
 
-The response bytes are identical across languages and between the parallel and
-sequential execution paths, because the whole test runner lives once in the Rust
-core and this binding forwards its JSON verbatim.
+Neither the Python version nor NumPy touches a number: the report is computed in
+Rust. A golden blessed in a notebook therefore holds for the CLI in CI.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of PyO3, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md).
+A hundred tests over 200 bars run in 13.4 ms when they go in as one `run_suite`,
+less than pytest needs to collect them. Per-test costs and the longer histories
+are in [BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
-- **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
 - **Python API page:** <https://strategy-ci.wickra.org/api/python>
-- **Runnable example:** [`examples/python/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/python)
-
-- The main project: <https://github.com/wickra-lib/wickra-strategy-ci>
-- Documentation: <https://wickra.org>
-
-Wickra Strategy-CI ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Example:** [`examples/python/run.py`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/examples/python/run.py)
+- **Writing the test dict:** [TESTS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/TESTS.md); its `strategy` key follows [wickra-backtest](https://github.com/wickra-lib/wickra-backtest/blob/main/docs/STRATEGY_SPEC.md)
 
 ## Security
 

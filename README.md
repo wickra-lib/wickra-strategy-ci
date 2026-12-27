@@ -28,17 +28,13 @@
 catch regressions in CI, and property-test it against fuzzed market data — in ten
 languages, plus a reusable composite GitHub Action.
 
-> **▶ Live demos:** the backtester compiled to WebAssembly, an equity curve building bar by bar — **[backtest-live.wickra.org](https://backtest-live.wickra.org)**;
-> one StrategySpec side by side in Python, Rust, JS and Go — **[playground.wickra.org](https://playground.wickra.org)**;
-> all 515 indicators of the core over a real Binance feed — **[live.wickra.org](https://live.wickra.org)**. Zero backend, all of them.
-
 **Part of the [Wickra ecosystem](https://github.com/wickra-lib).** Strategy-CI
 is the test harness for the deterministic
 [wickra-backtest](https://github.com/wickra-lib/wickra-backtest) engine: it runs
 a strategy through the engine, pins the resulting `BacktestReport`, and fails
 the build when the numbers drift.
 
-**Site:** [strategy-ci.wickra.org](https://strategy-ci.wickra.org) — install per language, API pages, benchmarks · **Core docs:** [docs.wickra.org](https://docs.wickra.org) — the indicator catalogue the products share.
+The language packages have their pages on **[strategy-ci.wickra.org](https://strategy-ci.wickra.org)**; the indicators a tested strategy may use are described on [docs.wickra.org](https://docs.wickra.org/Indicators-Overview).
 
 ```bash
 # Run a directory of strategy tests against a directory of OHLCV data.
@@ -51,11 +47,10 @@ wickra-strategy-ci bless tests/ --data data/
 
 ## Status
 
-**0.2.3 — the current release.** The core, the CLI, all ten language bindings,
-the byte-exact golden corpus, property + fuzz tests, benchmarks and one runnable
-example per language are in place and green across the full CI matrix (10
-languages × 3 OS). [ROADMAP.md](ROADMAP.md) has what is done, what is open and
-what is not planned.
+**0.2.3 — the current release.** Golden, property and fuzz tests, the CLI, the
+GitHub Action and all ten languages work. The JSON of a test file is versioned
+with the crate. Verifiable report hashes are the largest open item on the
+[ROADMAP.md](ROADMAP.md).
 
 ## Documentation
 
@@ -266,8 +261,9 @@ A suite is cheap enough to gate every pull request. Median wall-clock for
 Per-test cost is dominated by the engine walking the price history — roughly
 linear in bar count, near-flat in test count once the rayon pool is saturated.
 The golden diff and property checks are `O(fields)` on top. A `fuzz` axis
-multiplies a test's cost by its `runs`. Full method and caveats in
-[BENCHMARKS.md](BENCHMARKS.md); reproduce with `cargo bench -p strategy-ci-bench`.
+multiplies a test's cost by its `runs`. [BENCHMARKS.md](BENCHMARKS.md) adds the
+10-test rows and what they leave out; `cargo bench -p strategy-ci-bench` repeats
+them.
 
 ## Ecosystem
 

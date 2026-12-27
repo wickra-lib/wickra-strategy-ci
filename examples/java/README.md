@@ -1,23 +1,27 @@
 # Wickra Strategy-CI examples — Java
 
-Runnable Java examples for the [Wickra Strategy-CI Java binding](../../bindings/java). The binding reaches the C ABI
-through the Foreign Function & Memory API (JDK 22+), so build the library once
-and point the JVM at it with `-Dnative.lib.dir`:
+`Run.java` is one class without a build file. It needs the compiled
+[Java binding](../../bindings/java) on the class path and the runner's library in
+a directory you name:
 
 ```bash
-cargo build -p wickra-strategy-ci-c --release
+cargo build -p wickra-strategy-ci-c
+mvn -f bindings/java compile
 ```
 
 ## Run
 
-As the CI examples job runs it, from the repository root:
-
 ```bash
-javac ... && java --enable-native-access=ALL-UNNAMED ...
+javac -cp bindings/java/target/classes examples/java/Run.java -d examples/java/out
+java --enable-native-access=ALL-UNNAMED \
+     -Dnative.lib.dir=target/debug \
+     -cp "bindings/java/target/classes:examples/java/out" Run     # ; instead of : on Windows
 ```
+
+CI checks that the file compiles.
 
 ## The examples
 
 | Example | What it does |
 |---------|--------------|
-| `Run.java` | A runnable Java example: golden-pin a strategy with `bless`, then re-run it and confirm it passes. |
+| `Run.java` | `bless`, then `run_test` on the blessed test, both through `Session.command`. |

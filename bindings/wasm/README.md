@@ -21,7 +21,7 @@ the exact same core as every other Wickra Strategy-CI binding.
 ## Install
 
 ```bash
-npm install wickra-strategy-ci-wasm
+npm install wickra-strategy-ci-wasm   # wasm-pack's bundler build: import it through Vite or webpack
 ```
 
 ### Building from this repository (contributors)
@@ -56,16 +56,10 @@ console.assert(result.passed);
 
 ### Surface
 
-- **`new Session()`** — a stateless test session; tests and data are passed with
-  each command.
-- **`session.command(cmdJson) -> string`** — run a command envelope
-  (`{"cmd":"...", ...}`) and return the response JSON. Commands: `run_test`,
-  `bless`, `run_suite`, `list`, `version`.
-- **`session.version() -> string`** and the module-level **`version()`** — the
-  crate version.
-
-Internal errors come back as an `{"ok": false, "error": ...}` response, not as a
-thrown exception.
+The `Session` class is the Node addon's: `command(json)` with `run_test`, `bless`,
+`run_suite`, `list` or `version`, plus a module-level `version()`. A page that
+lets visitors edit a strategy can call `run_test` on every keystroke; a half-typed
+spec gives `{"ok": false, "error": ...}` to show, not an exception to catch.
 
 ### Determinism
 
@@ -75,28 +69,16 @@ golden invariant. The response bytes match every other binding.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of wasm-bindgen, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
+The published figures are native and parallel, about 206 µs per test in a suite of
+ten over 200 bars. A browser runs the tests one after another, so do not expect
+them there; no WebAssembly figure has been measured. Source of the native ones:
 [BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
-- **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
 - **WebAssembly API page:** <https://strategy-ci.wickra.org/api/wasm>
-- **Runnable example:** [`examples/wasm/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/wasm)
-
-- The main project: <https://github.com/wickra-lib/wickra-strategy-ci>
-- Documentation: <https://wickra.org>
-
-Wickra Strategy-CI ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Example:** [`examples/wasm/run.mjs`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/examples/wasm/run.mjs), run under Node
+- **Strategies to paste into a page:** [STRATEGY_SPEC.md](https://github.com/wickra-lib/wickra-backtest/blob/main/docs/STRATEGY_SPEC.md) of the engine
 
 ## Security
 

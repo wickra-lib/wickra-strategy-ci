@@ -1,22 +1,23 @@
 # Wickra Strategy-CI examples — R
 
-Runnable R examples for the [Wickra Strategy-CI R binding](../../bindings/r). The package compiles a thin
-`.Call` glue layer against the C ABI library, so build the library and install
-the package first (the CI examples job does exactly this):
+`run.R` needs only base R and the `wickrastrategyci` package: it pastes the test
+and twelve candles together as JSON strings. Take the package from r-universe, or
+install the [binding](../../bindings/r) of this checkout:
 
 ```bash
 cargo build -p wickra-strategy-ci-c --release
+export WKSTRATEGYCI_INC="$PWD/bindings/c/include" WKSTRATEGYCI_LIB="$PWD/target/release"
 R CMD INSTALL bindings/r
 ```
 
 ## Run
 
 ```bash
-Rscript examples/r/<example>.R
+Rscript examples/r/run.R
 ```
 
 ## The examples
 
 | Example | What it does |
 |---------|--------------|
-| `run.R` | A runnable R example: golden-pin a strategy with bless, then re-run it and confirm it passes. |
+| `run.R` | Pins the EMA cross and re-runs it. CI parses the file; the package's own tests cover the calls. |

@@ -21,11 +21,8 @@ Wickra Strategy-CI binding.
 ## Install
 
 ```bash
-dotnet add package Wickra.StrategyCi
+dotnet add package Wickra.StrategyCi     # .NET 8 or later
 ```
-
-The native library ships prebuilt per platform under `runtimes/<rid>/native/`,
-selected automatically. There is nothing to compile. Targets .NET 8 and later.
 
 ### Building from this repository (contributors)
 
@@ -73,25 +70,16 @@ the [repository README](https://github.com/wickra-lib/wickra-strategy-ci/blob/ma
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of `[LibraryImport]` P/Invoke over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
+A strategy test is one backtest plus a comparison: about 134 µs for 200 bars when
+a hundred of them run as one `run_suite`. From an xUnit project, one `[Fact]` per
+strategy with a `run_test` each is fast enough. Method and larger datasets are in
 [BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
-- **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
 - **C# API page:** <https://strategy-ci.wickra.org/api/csharp>
-- **Runnable example:** [`examples/csharp/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/csharp)
-
-Wickra Strategy-CI ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Example:** [`examples/csharp/Run/Program.cs`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/examples/csharp/Run/Program.cs) pins an EMA cross with `bless` and tests it
+- **Recipes:** the [cookbook](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/Cookbook.md), from a first golden to debugging a fuzz failure
 
 ## Security
 
