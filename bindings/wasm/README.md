@@ -27,7 +27,7 @@ npm install wickra-strategy-ci-wasm   # wasm-pack's bundler build: import it thr
 ### Building from this repository (contributors)
 
 ```bash
-wasm-pack build --target web      # for a browser bundler
+wasm-pack build --target web      # without a bundler; the page awaits init() first
 wasm-pack build --target nodejs   # for node:test / Node.js
 ```
 
@@ -36,9 +36,8 @@ The output lands in `pkg/`.
 ## Quick start
 
 ```js
-import init, { Session } from "wickra-strategy-ci-wasm";
+import { Session } from "wickra-strategy-ci-wasm";
 
-await init();
 const session = new Session();
 const response = session.command(JSON.stringify({
   cmd: "run_test",

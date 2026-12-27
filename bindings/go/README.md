@@ -45,7 +45,7 @@ package main
 import (
 	"fmt"
 
-	wickra "github.com/wickra-lib/wickra-strategy-ci/bindings/go"
+	wickra "github.com/wickra-lib/wickra-strategy-ci-go"
 )
 
 func main() {

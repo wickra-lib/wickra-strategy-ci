@@ -18,7 +18,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   now read from `bindings/java/pom.xml` directly.
 - **The READMEs say what this repository has.** The example READMEs named
   commands that do not exist and said CI runs examples it only compiles or
-  parses; the npm WebAssembly package is wasm-pack's bundler build.
+  parses; the npm WebAssembly package is wasm-pack's bundler build without `init()`; the
+  Go quick start imports the module `go get` installs, `wickra-strategy-ci-go`.
 - **Dependency updates from Dependabot (#121-#123):** `@napi-rs/cli` 3.11.1 in the
   Node.js lock file, `Microsoft.NET.Test.Sdk` 18.12.0 and thirteen GitHub Actions.
 
