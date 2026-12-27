@@ -11,25 +11,23 @@
 
 ---
 
-**Jest for trading strategies — for C / C++. `cargo build -p wickra-strategy-ci-c --release` — a prebuilt shared/static library plus a generated `wickra_strategy_ci.h`, no system dependencies.**
+**Jest for trading strategies — for C / C++. four functions in `wickra_strategy_ci.h`, one shared or static library.**
 
-The C ABI is the hub every C-capable language (C, C++, C#, Go, Java, R) links
-against. It exposes `wickra-strategy-ci-core` as a tiny, JSON-shaped surface built as
-both a `cdylib` (dynamic library) and a `staticlib`.
+A test and its candles go in as JSON, the verdict comes back as JSON. The C#, Go,
+Java and R packages of Strategy-CI are built on these same four functions.
 
 ## Install
 
-Grab the prebuilt header + library for your platform from the
-[GitHub releases](https://github.com/wickra-lib/wickra-strategy-ci/releases) — each archive
-has `wickra_strategy_ci.h`, the C++ wrapper where the binding ships one, and the shared/static
-library — or build from source:
-
 ```bash
-cargo build -p wickra-strategy-ci-c --release
-# -> target/release/libwickra_strategy_ci.{so,dylib} or wickra_strategy_ci.dll (+ import lib) + a staticlib
-```
+# From a release: wickra-strategy-ci-c-<target>.tar.gz at
+#   https://github.com/wickra-lib/wickra-strategy-ci/releases
+# holds include/wickra_strategy_ci.h and lib/. The C++ wrapper wickra_strategy_ci.hpp
+# is one header in this repository, bindings/c/include/.
+tar -xzf wickra-strategy-ci-c-x86_64-unknown-linux-gnu.tar.gz
 
-Then compile against the header and link the library.
+# Or from a checkout: the library lands in target/release/
+cargo build -p wickra-strategy-ci-c --release
+```
 
 ### Building from this repository (contributors)
 
@@ -42,7 +40,7 @@ The generated header is committed and must not be edited by hand.
 
 ## Quick start
 
-[`examples/c/run.c`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/examples/c/run.c) is the runnable example the CI smoke job executes; in full:
+[`examples/c/run.c`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/examples/c/run.c) runs one golden test from C. The whole program:
 
 ```c
 /* A runnable C example against the wickra-strategy-ci C ABI: run a golden test
@@ -119,13 +117,9 @@ int32_t           wickra_strategy_ci_command(WickraStrategyCi *handle,
 const char       *wickra_strategy_ci_version(void);
 ```
 
-- **`wickra_strategy_ci_new`** builds a stateless session. Returns `NULL` only on
-  allocation failure — tests and data are passed with each command.
-- **`wickra_strategy_ci_free`** destroys a handle (null is a no-op).
-- **`wickra_strategy_ci_command`** runs a command JSON and writes the response
-  JSON into the caller's buffer using the length-out protocol below.
-- **`wickra_strategy_ci_version`** returns a static, NUL-terminated version string
-  (do not free).
+`new` needs no arguments, since a session remembers nothing: every command brings
+its test and its candles along. One handle can therefore serve a whole suite;
+`free` it at the end (`NULL` is allowed). The string of `version` is static.
 
 ### Command / response protocol
 
@@ -165,27 +159,16 @@ panic so nothing unwinds across the boundary.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of the C ABI itself, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
+One `run_suite` command over 1 000 tests of 200 bars takes 143 ms in the core, and
+the calls of the length-out protocol are all C adds. The length query already
+runs the suite, so pass a buffer that is big enough the first time. Figures:
 [BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
-- **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
-- **Runnable example:** [`examples/c/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/c)
-
-- The main project: <https://github.com/wickra-lib/wickra-strategy-ci>
-- Documentation: <https://wickra.org>
-
-Wickra Strategy-CI ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **API page:** <https://strategy-ci.wickra.org/api/c>
+- **The test format:** [TESTS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/TESTS.md) and [TOLERANCES.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/TOLERANCES.md)
+- **[`examples/c/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/c):** `run.c` runs a golden test, `run.cpp` blesses one through the C++ wrapper
 
 ## Security
 

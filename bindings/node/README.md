@@ -21,15 +21,8 @@ binding.
 ## Install
 
 ```bash
-npm install wickra-strategy-ci
+npm install --save-dev wickra-strategy-ci   # Node.js 22 or newer
 ```
-
-The native addon ships as a prebuilt binary per platform (Linux, macOS,
-Windows — x64 and arm64), selected automatically through optional
-dependencies. There is nothing to compile.
-
-The correct prebuilt native binary is pulled in automatically as an optional
-dependency for your platform.
 
 ### Building from this repository (contributors)
 
@@ -64,45 +57,30 @@ console.assert(result.passed);
 
 ### Surface
 
-- **`new Session()`** — a stateless test session; tests and data are passed with
-  each command.
-- **`session.command(cmdJson) -> string`** — run a command envelope
-  (`{"cmd":"...", ...}`) and return the response JSON. Commands: `run_test`,
-  `bless`, `run_suite`, `list`, `version`.
-- **`session.version() -> string`** — the crate version.
+`session.command` is synchronous and takes and returns a string. The five commands
+are `run_test`, `bless`, `run_suite`, `list` and `version`; candles are plain
+objects keyed by symbol, so a fixture can be any JSON file you `require`.
 
-Internal errors come back as an `{"ok": false, "error": ...}` response, not as a
-thrown exception.
+It does not throw when a strategy fails or a spec is wrong. Check `result.passed`,
+and `result.ok === false` for a request the runner could not carry out.
 
 ### Determinism
 
-The response bytes are identical across languages and between the parallel and
-sequential execution paths, because the whole test runner lives once in the Rust
-core and this binding forwards its JSON verbatim.
+Pin the string `bless` returns and compare it as it is: same test, same candles,
+same bytes, on every platform and in every other language of this repository.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of napi-rs, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md).
+Ten tests over 200 bars take about 2.1 ms in the core, so under `node --test` the
+start of Node itself is what you wait for. The candles cross as JSON: for long
+histories, parsing them is the part that grows on the JavaScript side. The core's
+figures are in [BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
-- **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
-- **Runnable example:** [`examples/node/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/node)
-
-- The main project: <https://github.com/wickra-lib/wickra-strategy-ci>
-- Documentation: <https://wickra.org>
-
-Wickra Strategy-CI ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **API page:** <https://strategy-ci.wickra.org/api/node>
+- **Example:** [`examples/node/run.js`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/examples/node/run.js)
+- **Without Node in the loop:** the [GitHub Action](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/GITHUB_ACTION.md) runs the same test files through the CLI
 
 ## Security
 

@@ -3,7 +3,7 @@
 Wickra Strategy-CI is pre-1.0. The direction below is indicative, not a
 commitment; issues and discussions shape priorities.
 
-## Now (0.1.x)
+## Shipped
 
 - The core test runner: golden pinning with tolerances, invariant properties,
   and seeded fuzz perturbations.
@@ -19,8 +19,3 @@ commitment; issues and discussions shape priorities.
   determinism guarantees.
 - JUnit-XML result output so CI systems render per-test status natively.
 - Optional verifiable report hashes behind the `proof` feature.
-
-## Later
-
-- A crates.io / PyPI / npm / NuGet / Maven / Go / R release once the API is
-  stable (release is USER-GO gated).

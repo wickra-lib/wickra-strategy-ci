@@ -20,8 +20,7 @@ other Wickra Strategy-CI binding.
 
 ## Requirements
 
-- JDK 22 or newer (FFM is stable since JDK 22).
-- Run with `--enable-native-access=ALL-UNNAMED`.
+- JDK 22 or newer; in Surefire set `<argLine>--enable-native-access=ALL-UNNAMED</argLine>`.
 
 ## Install
 
@@ -31,18 +30,15 @@ Maven:
 <dependency>
   <groupId>org.wickra</groupId>
   <artifactId>wickra-strategy-ci</artifactId>
-  <version>0.2.3</version>
+  <version>0.2.4</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("org.wickra:wickra-strategy-ci:0.2.3")
+implementation("org.wickra:wickra-strategy-ci:0.2.4")
 ```
-
-The native library ships prebuilt per platform inside the jar and is
-extracted automatically on first use. There is nothing to compile.
 
 ### Building from this repository (contributors)
 
@@ -69,45 +65,36 @@ try (Session session = new Session()) {
 
 ### Surface
 
-- **`new Session()`** — a stateless test session; tests and data are passed with
-  each command. Implements `AutoCloseable`.
-- **`session.command(cmdJson) -> String`** — run a command envelope
-  (`{"cmd":"...", ...}`) and return the response JSON. Commands: `run_test`,
-  `bless`, `run_suite`, `list`, `version`.
-- **`Session.version() -> String`** — the crate version.
+`Session` is `AutoCloseable` and has one method that matters, `command(String)`.
+What it does stands in the `cmd` field of the JSON:
 
-Internal errors come back as an `{"ok": false, "error": ...}` response, not as a
-thrown exception.
+| `cmd` | Answers |
+|-------|---------|
+| `run_test` | one test against one data map: `passed`, the diff, each property |
+| `bless` | the same test with the current report as its `expected` |
+| `run_suite` | many tests, summed up |
+| `list`, `version` | the test ids; the crate version |
+
+A failed test and a bad spec are both answers, the latter `{"ok": false, "error":
+...}`; a JUnit assertion on the parsed JSON decides what fails your build.
 
 ### Determinism
 
-The response bytes are identical across languages and between the parallel and
-sequential execution paths, because the whole test runner lives once in the Rust
-core and this binding forwards its JSON verbatim.
+JVM, vendor and platform have no part in the numbers: the backtest runs in the
+native library, and `Session` hands its JSON through unread.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of the Java Foreign Function & Memory API over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md).
+Time grows with the bars, hardly with the number of tests: about 1.24 ms per test
+over 2 000 bars in a suite of a thousand. A `fuzz` axis multiplies that by its
+`runs`, so keep it at 8 to 16 in a build that gates pull requests
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
-- **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
-- **Runnable example:** [`examples/java/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/java)
-
-- The main project: <https://github.com/wickra-lib/wickra-strategy-ci>
-- Documentation: <https://wickra.org>
-
-Wickra Strategy-CI ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Java API page:** <https://strategy-ci.wickra.org/api/java>
+- **Example:** [`examples/java/Run.java`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/examples/java/Run.java), a single file with its commands in the header
+- **How a report is compared:** [TOLERANCES.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/TOLERANCES.md)
 
 ## Security
 

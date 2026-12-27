@@ -6,12 +6,12 @@
 
   <groupId>org.wickra</groupId>
   <artifactId>wickra-strategy-ci</artifactId>
-  <version>0.2.3</version>
+  <version>0.2.4</version>
   <packaging>jar</packaging>
 
   <name>wickra-strategy-ci</name>
   <description>Test your trading strategies in CI for the JVM over the Wickra C ABI (FFM/Panama): golden-pin a strategy's backtest report, assert tolerances and invariant properties, and fuzz-test against seeded data perturbations.</description>
-  <url>https://github.com/wickra-lib/wickra-strategy-ci</url>
+  <url>https://strategy-ci.wickra.org</url>
 
   <licenses>
     <license>

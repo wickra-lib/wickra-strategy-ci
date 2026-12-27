@@ -19,6 +19,13 @@ default configuration.
 - **Untrusted input** — the test JSON and dataset files the runner consumes,
   including the opaque `StrategySpec` sub-JSON.
 
+## Trust boundary
+
+The boundary is the test folder and the data folder. In a pull request their content
+belongs to whoever opened it, so the CLI and the Action treat every `StrategyTest` and
+every CSV as untrusted. Trusted are the workflow that calls the Action, the CLI binary
+it installs and the pinned `wickra-backtest` engine.
+
 ## Threats and mitigations
 
 - **Malicious test input.** The Action runs in third-party repositories over

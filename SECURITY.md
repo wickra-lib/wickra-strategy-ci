@@ -17,7 +17,7 @@ Security fixes target the `main` branch and the most recent published version.
 | Version | Supported |
 |---------|-----------|
 | `main` | ✅ |
-| `0.2.3` | ✅ |
+| `0.2.4` | ✅ |
 
 ## Reporting a vulnerability
 
@@ -30,7 +30,7 @@ problems.** Report privately through either channel:
 
 Include a description, affected version/commit, reproduction steps and impact.
 
-We aim to acknowledge within a few days, agree a disclosure timeline, and credit
+We acknowledge a report within 5 working days, agree a disclosure timeline, and credit
 reporters who wish to be named once a fix ships.
 
 ## Scope
@@ -42,6 +42,19 @@ that makes a binding return a corrupted or non-deterministic report. Out of
 scope: incorrect backtest mathematics (a functional bug in the engine, not a
 vulnerability here) and advisories in third-party crates that are already tracked
 and triaged.
+
+## Verifying what you install
+
+The release workflow attests the crates, the wheels and sdist, the NuGet package, the
+jar and the C ABI archives, though not the CLI archive the GitHub Action downloads:
+
+```bash
+gh attestation verify <file> --repo wickra-lib/wickra-strategy-ci
+```
+
+See [Releases and supply chain](https://docs.wickra.org/Releases-and-Supply-Chain)
+for reading the answer, for the npm packages and the signed tag, and for how
+dependencies are chosen and audited.
 
 ## Vulnerability disclosure (VEX)
 

@@ -1,7 +1,8 @@
 # Wickra Strategy-CI examples — C#
 
-Runnable C# examples for the [Wickra Strategy-CI C# binding](../../bindings/csharp). The binding consumes the C ABI
-library through P/Invoke, so build it once before running anything:
+`Run/Program.cs` pins the report of a small EMA cross with `bless` and tests the
+strategy against it right away, using the [C# binding](../../bindings/csharp) of
+this checkout:
 
 ```bash
 cargo build -p wickra-strategy-ci-c --release
@@ -9,14 +10,14 @@ cargo build -p wickra-strategy-ci-c --release
 
 ## Run
 
-As the CI examples job runs it, from the repository root:
-
 ```bash
-dotnet run --project examples/csharp/<Example>
+dotnet run --project examples/csharp/Run
 ```
+
+CI compiles this project; it does not run it.
 
 ## The examples
 
 | Example | What it does |
 |---------|--------------|
-| `Run/Program.cs` | A runnable C# example: golden-pin a strategy with `bless`, then re-run it and confirm it passes. |
+| `Run/Program.cs` | Prints the library version and `blessed test: PASS`, or throws. |

@@ -21,18 +21,15 @@ Wickra Strategy-CI binding.
 ## Install
 
 ```bash
-dotnet add package Wickra.StrategyCi
+dotnet add package Wickra.StrategyCi     # .NET 8 or later
 ```
-
-The native library ships prebuilt per platform under `runtimes/<rid>/native/`,
-selected automatically. There is nothing to compile. Targets .NET 8 and later.
 
 ### Building from this repository (contributors)
 
 **What is in this directory.** | Path | What it is |
 |------|------------|
-| [`WickraStrategyCi/`](WickraStrategyCi/) | The library. Its [`README.md`](WickraStrategyCi/README.md) is the package description NuGet renders — usage, the resolver, the command protocol. |
-| [`WickraStrategyCi.Tests/`](WickraStrategyCi.Tests/) | The test suite: the session surface, the golden corpus, and the cross-language check against `golden/expected/`. |
+| [`WickraStrategyCi/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/bindings/csharp/WickraStrategyCi) | The library. This README is the package description NuGet renders — usage, the resolver, the command protocol. |
+| [`WickraStrategyCi.Tests/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/bindings/csharp/WickraStrategyCi.Tests) | The test suite: the session surface, the golden corpus, and the cross-language check against `golden/expected/`. |
 
 The two READMEs are deliberately different documents. This one is the landing
 page for someone browsing the repository; the one beside the `.csproj` is
@@ -68,29 +65,21 @@ Domain errors — an unknown command, a malformed test — come back in-band as
 `{"ok":false,...}` rather than as exceptions, because they are data about the
 request. An exception means the call itself could not be made.
 
-See [`docs/TESTS.md`](../../docs/TESTS.md) for the command envelope and
-[`../../README.md`](../../README.md) for the project overview.
+See [`docs/TESTS.md`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/TESTS.md) for the command envelope and
+the [repository README](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/README.md) for the project overview.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of `[LibraryImport]` P/Invoke over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
+A strategy test is one backtest plus a comparison: about 134 µs for 200 bars when
+a hundred of them run as one `run_suite`. From an xUnit project, one `[Fact]` per
+strategy with a `run_test` each is fast enough. Method and larger datasets are in
 [BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
-- **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
-- **Runnable example:** [`examples/csharp/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/csharp)
-
-Wickra Strategy-CI ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **C# API page:** <https://strategy-ci.wickra.org/api/csharp>
+- **Example:** [`examples/csharp/Run/Program.cs`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/examples/csharp/Run/Program.cs) pins an EMA cross with `bless` and tests it
+- **Recipes:** the [cookbook](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/Cookbook.md), from a first golden to debugging a fuzz failure
 
 ## Security
 

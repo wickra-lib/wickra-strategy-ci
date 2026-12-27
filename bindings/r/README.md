@@ -13,38 +13,27 @@
 
 **Jest for trading strategies — for R. `install.packages("wickrastrategyci", repos = "https://wickra-lib.r-universe.dev")` — over the C ABI via `.Call`, prebuilt library fetched on install.**
 
-R bindings for the Wickra Strategy-CI test runner over its C ABI hub, via `.Call`.
-A session drives the deterministic core over a JSON boundary, so the result is
-byte-identical to every other Wickra Strategy-CI binding.
+Snapshot tests for trading strategies, next to your testthat files: hand over a
+strategy and its candles as JSON and learn whether the backtest report moved.
 
 ## Install
 
-From r-universe:
-
 ```r
+# R 4.1 or later with a C compiler (Rtools on Windows). configure fetches the
+# compiled test runner from the matching wickra-strategy-ci release.
 install.packages("wickrastrategyci", repos = "https://wickra-lib.r-universe.dev")
 ```
 
-The package's `configure` downloads the prebuilt C ABI library for this exact
-version from the GitHub release and bundles it, so an ordinary install needs
-nothing but a C toolchain (Rtools on Windows) for the thin `.Call` glue layer. To
-build against a local checkout instead, point it at the header and library with
-the environment variables below.
-
 ### Building from this repository (contributors)
 
-The C ABI header and shared library are provided out-of-tree through two
-environment variables (set by CI / the installer):
-
 ```bash
-export WKSTRATEGYCI_INC=/path/to/bindings/c/include   # the header dir
-export WKSTRATEGYCI_LIB=/path/to/target/release       # the library dir
+# Use a runner you built instead of the released one:
+cargo build -p wickra-strategy-ci-c --release
+export WKSTRATEGYCI_INC="$PWD/bindings/c/include"
+export WKSTRATEGYCI_LIB="$PWD/target/release"       # also on LD_LIBRARY_PATH, DYLD_LIBRARY_PATH or PATH
 R CMD INSTALL bindings/r
 Rscript bindings/r/tests/run_tests.R
 ```
-
-At run time the loader must find the shared library on `LD_LIBRARY_PATH`
-(Linux), `DYLD_LIBRARY_PATH` (macOS) or `PATH` (Windows).
 
 ## Quick start
 
@@ -58,45 +47,30 @@ cat(response)
 
 ### Surface
 
-- **`wkstrategyci_new()`** — create a stateless test session (an external
-  pointer; freed by a finalizer). Tests and data are passed with each command.
-- **`wkstrategyci_command(session, cmd_json)`** — run a command envelope
-  (`{"cmd":"...", ...}`) and return the response JSON. Commands: `run_test`,
-  `bless`, `run_suite`, `list`, `version`.
-- **`wkstrategyci_version()`** — the crate version.
+Three functions. `wkstrategyci_new()` gives a session that R frees by itself;
+`wkstrategyci_command(session, cmd_json)` runs `run_test`, `run_suite`, `bless` or
+`list` on it; `wkstrategyci_version()` names the release.
 
-Internal errors come back as an `{"ok": false, "error": ...}` response, not as an
-R error.
+Under testthat, assert on the parsed answer, for instance
+`expect_true(jsonlite::fromJSON(ans)$passed)`: a drifted report or an unusable
+spec is an answer (`"ok": false` in the second case), never an R condition.
 
 ### Determinism
 
-The response bytes are identical across languages and between the parallel and
-sequential execution paths, because the whole test runner lives once in the Rust
-core and this binding forwards its JSON verbatim.
+No R arithmetic is involved, so a golden made on Windows stands on Linux as well,
+and the other languages accept it unchanged.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of R's native `.Call` interface over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md).
+One `.Call` carries the whole suite. In the core, ten tests over 2 000 bars take
+21 ms and a hundred take 156 ms, because they run in parallel there
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
-- **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
-- **Runnable example:** [`examples/r/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/r)
-
-- The main project: <https://github.com/wickra-lib/wickra-strategy-ci>
-- Documentation: <https://wickra.org>
-
-Wickra Strategy-CI ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **R API page:** <https://strategy-ci.wickra.org/api/r>
+- **Example:** [`examples/r/run.R`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/examples/r/run.R)
+- **Test files and tolerances:** [TESTS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/TESTS.md), [TOLERANCES.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/TOLERANCES.md)
 
 ## Security
 

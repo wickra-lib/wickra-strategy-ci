@@ -1,16 +1,17 @@
 # Wickra Strategy-CI examples — Go
 
-Runnable Go examples for the [Wickra Strategy-CI Go binding](../../bindings/go). The binding links against the
-prebuilt C ABI library, so build and stage it once before running anything:
+`run.go` builds a `StrategyTest` as a Go map, blesses it, and feeds the blessed
+JSON back into `run_test`. It is a module of its own that uses
+[`bindings/go`](../../bindings/go) from this checkout, whose `lib/` you fill first
+(Linux x86-64 shown):
 
 ```bash
 cargo build -p wickra-strategy-ci-c --release
-cp target/release/libwickra_strategy_ci.so bindings/go/lib/linux_amd64/   # match your GOOS_GOARCH
+mkdir -p bindings/go/lib/linux_amd64
+cp target/release/libwickra_strategy_ci.so bindings/go/lib/linux_amd64/
 ```
 
 ## Run
-
-As the CI examples job runs it, from the repository root:
 
 ```bash
 cd examples/go && go run .
@@ -20,4 +21,4 @@ cd examples/go && go run .
 
 | Example | What it does |
 |---------|--------------|
-| `run.go` | A runnable Go example: golden-pin a strategy with `bless`, then re-run it and confirm it passes. |
+| `run.go` | Panics unless the freshly blessed test passes; otherwise prints how many property checks ran. |

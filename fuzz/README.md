@@ -1,17 +1,15 @@
 # Fuzzing Wickra Strategy-CI
 
-[`cargo-fuzz`](https://rust-fuzz.github.io/book/cargo-fuzz.html) harnesses for the parsing and stateful entry points of Wickra Strategy-CI. Fuzzing requires a nightly Rust toolchain; CI runs every target for 30 seconds on the family's pinned `nightly-2026-07-01`.
+A test runner reads files that strangers put into pull requests. These four
+[cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz.html) targets attack what
+it reads: the test file, a report, two reports to compare, and a price history.
 
 ## Setup
 
 ```bash
 cargo install cargo-fuzz
-rustup toolchain install nightly-2026-07-01
+rustup toolchain install nightly-2026-07-01   # as in ci.yml
 ```
-
-The date is the family's fuzz nightly, pinned in `ci.yml`: a rolling `nightly`
-regressed with a codegen ICE unrelated to this code, so every repository moves
-the date together, on purpose.
 
 ## Targets
 
@@ -32,12 +30,12 @@ cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu diff_report
 cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu run_test
 ```
 
-Each run continues until a crash is found or it is interrupted. A short
-time-boxed smoke run is what CI does:
+Stop them with Ctrl-C, or give a limit as the `fuzz-smoke` job does:
 
 ```bash
 cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu test_parse -- -max_total_time=30
 ```
 
-The expectation for every target is that it never panics: malformed or
-adversarial input must surface as an `Err` or an in-band error, never a crash.
+A finding is a panic. A malformed `StrategyTest` has to be an `Err`, a property on
+a missing field a failed check, and a diff of two unrelated JSON values simply a
+long diff.

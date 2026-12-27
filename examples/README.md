@@ -14,10 +14,8 @@ the same strategy, data, and JSON command protocol.
 
 ## C / C++ — `examples/c/`
 
-Build the library first (`cargo build -p wickra-strategy-ci-c --release`), then build and run
-the examples via CMake, as the CI C ABI job does:
-
 ```bash
+cargo build -p wickra-strategy-ci-c --release
 cmake -S examples/c -B examples/c/build
 cmake --build examples/c/build --config Release
 ctest --test-dir examples/c/build -C Release --output-on-failure
@@ -66,12 +64,9 @@ ctest --test-dir examples/c/build -C Release --output-on-failure
 
 ## WASM — `examples/wasm/`
 
-Build the WASM package, serve the repository root, and open the page in a browser;
-the module script inside it is what runs (CI parses it with `node --check`):
-
 ```bash
-wasm-pack build bindings/wasm --target web
-python -m http.server 8000     # then open http://localhost:8000/examples/wasm/
+wasm-pack build bindings/wasm --target nodejs
+node examples/wasm/run.mjs
 ```
 
 | Example | What it does |
@@ -80,9 +75,9 @@ python -m http.server 8000     # then open http://localhost:8000/examples/wasm/
 
 ## Example datasets
 
-The examples are self-contained: the spec and the input are inline, so there is
-no shared `data/` directory to load. The cross-language golden fixtures, which
-every binding is checked against byte for byte, live in [`../golden/`](../golden).
+None to load. Every program carries the same twelve closes in its source, a V that
+makes EMA(3) cross EMA(8). Real test files with six symbols are in
+[`../golden/tests/`](../golden/tests), candles in `../golden/data/`.
 
 ## Native library
 

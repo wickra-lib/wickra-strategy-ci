@@ -1,43 +1,25 @@
 # Wickra Strategy-CI WASM examples
 
-Browser demos for the [Wickra Strategy-CI WASM binding](../../bindings/wasm): an HTML page whose module script
-loads the package the same way (`init()`, then construct), builds the same
-object every other binding builds and prints the same output into the page, so
-the pattern transfers one-to-one to your own page.
+`run.mjs` blesses a strategy and tests it with the
+[WebAssembly build](../../bindings/wasm), under Node. The report it pins is the one
+the native examples pin, although the engine runs on a single thread here.
 
 ## Build
 
-The WASM module ships as a `wasm-pack` `--target web` bundle. Build it once from
-the repository root:
-
 ```bash
-wasm-pack build bindings/wasm --target web
+wasm-pack build bindings/wasm --target nodejs
 ```
 
-## Serve
-
-ES modules and `fetch()` both need a real HTTP origin, not `file://`. Any static
-server from the repository root works:
+## Run
 
 ```bash
-# Python:
-python -m http.server 8000
-
-# Or Node:
-npx http-server -p 8000
+node examples/wasm/run.mjs
 ```
 
-Then open the demo at `http://localhost:8000/examples/wasm/<file>`. CI cannot open
-a browser; it extracts the `<script type="module">` and parses it with
-`node --check`, so a broken edit fails there rather than in a reader's tab.
-
-## Demos
-
-| Demo | What it shows |
-|------|---------------|
-| `run.mjs` | A runnable WASM example: golden-pin a strategy with `bless`, then re-run it and confirm it passes. |
+For a page of your own build with `--target web` and await the module's default
+export once before `new Session()`; the rest of the script stays.
 
 ## See also
 
-- [`bindings/wasm/README.md`](../../bindings/wasm/README.md) — install, quick start and the API of the package.
-- [`examples/README.md`](../README.md) — the same example in every other language.
+- [`examples/node/run.js`](../node/run.js) — the same test through the native addon.
+- [`bindings/wasm/README.md`](../../bindings/wasm/README.md) — the npm package and its class.

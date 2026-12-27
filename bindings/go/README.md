@@ -13,37 +13,21 @@
 
 **Jest for trading strategies — for Go. `go get github.com/wickra-lib/wickra-strategy-ci-go` — over the C ABI via cgo, prebuilt library bundled in the module.**
 
-Go bindings for the Wickra Strategy-CI test runner over its C ABI hub via cgo. A
-`Session` drives the deterministic core over a JSON boundary, so the result is
-byte-identical to every other Wickra Strategy-CI binding.
+Use it where your trading code already has `go test`: a `Session` runs a strategy
+over candles you pass in and says whether its report still equals the pinned one.
 
 ## Install
 
-Use the published **`wickra-strategy-ci-go`** module, which bundles the prebuilt C ABI
-library for every platform, so `go get` + `go build` works with no extra steps
-(a C compiler is still required, as the binding uses cgo):
-
 ```bash
 go get github.com/wickra-lib/wickra-strategy-ci-go
+# cgo: a C compiler is needed, the test runner itself comes compiled with the module.
+# Windows: wickra_strategy_ci.dll has to lie beside the program or on PATH.
 ```
-
-`wickra-strategy-ci-go` is generated from this directory by the release pipeline: it mirrors
-the Go sources, the vendored C ABI header (`include/wickra_strategy_ci.h`) and the prebuilt
-libraries under `lib/<goos>_<goarch>/`. On Linux/macOS the library path is baked
-in via rpath; on Windows the DLL must be discoverable at run time (next to the
-executable or on `PATH`).
-
-The prebuilt C ABI library is staged per platform under `lib/<goos>_<goarch>/`
-and the header is vendored under `include/`. For a local build, copy the library
-built by `cargo build -p wickra-strategy-ci-c --release` into the matching
-`lib/<goos>_<goarch>/` directory (on Windows, ensure that directory is on `PATH`
-when running tests).
 
 ### Building from this repository (contributors)
 
-This `bindings/go` directory is the development source. To build it directly,
-compile the C ABI and stage the library into the per-platform directory cgo
-links against:
+Here `lib/` is empty; the released module is this directory with `lib/` filled.
+For a local build, fill it from your own checkout:
 
 ```bash
 cargo build -p wickra-strategy-ci-c --release
@@ -51,7 +35,7 @@ mkdir -p bindings/go/lib/linux_amd64                 # match your GOOS_GOARCH
 cp target/release/libwickra_strategy_ci.so bindings/go/lib/linux_amd64/
 ```
 
-Then, with the library on the loader path, run `go test ./...` from this directory.
+`go test ./...` in `bindings/go` then replays the golden suite.
 
 ## Quick start
 
@@ -61,7 +45,7 @@ package main
 import (
 	"fmt"
 
-	wickra "github.com/wickra-lib/wickra-strategy-ci/bindings/go"
+	wickra "github.com/wickra-lib/wickra-strategy-ci-go"
 )
 
 func main() {
@@ -78,45 +62,34 @@ func main() {
 
 ### Surface
 
-- **`New() *Session`** — a stateless test session; tests and data are passed with
-  each command. Call `Close` when done.
-- **`(*Session) Command(cmdJSON string) (string, error)`** — run a command
-  envelope (`{"cmd":"...", ...}`) and return the response JSON. Commands:
-  `run_test`, `bless`, `run_suite`, `list`, `version`.
-- **`Version() string`** — the crate version.
+```go
+func New() *Session                                       // keeps no state between commands
+func (s *Session) Command(cmdJSON string) (string, error) // run_test, bless, run_suite, list, version
+func (s *Session) Close()
+func Version() string
+```
 
-Internal errors come back as an `{"ok": false, "error": ...}` response, not as a
-returned `error`. The `error` is reserved for hard failures at the C ABI boundary.
+A test that fails is no Go `error`: look at `passed` in the answer. Neither is a
+spec the engine refuses, which answers `{"ok": false, "error": ...}`. `error` is
+left for a call that never reached the runner.
 
 ### Determinism
 
-The response bytes are identical across languages and between the parallel and
-sequential execution paths, because the whole test runner lives once in the Rust
-core and this binding forwards its JSON verbatim.
+A golden blessed on a developer's Windows machine passes on a Linux runner, and
+one blessed from Go passes from the CLI: the report is computed in one place, the
+Rust core, whether the suite ran in parallel or not.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of cgo over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md).
+Send the suite as one `run_suite` rather than looping over `run_test` in Go: the
+core spreads it over the cores of the machine, 100 tests of 2 000 bars in 156 ms
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-strategy-ci>
-- **Docs** (guides, spec reference, cookbook): <https://strategy-ci.wickra.org>
-- **Runnable example:** [`examples/go/`](https://github.com/wickra-lib/wickra-strategy-ci/tree/main/examples/go)
-
-- The main project: <https://github.com/wickra-lib/wickra-strategy-ci>
-- Documentation: <https://wickra.org>
-
-Wickra Strategy-CI ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Go API page:** <https://strategy-ci.wickra.org/api/go>
+- **Example:** [`examples/go/run.go`](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/examples/go/run.go)
+- **Invariants to assert:** [PROPERTIES.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/PROPERTIES.md); perturbed data: [FUZZING.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/docs/FUZZING.md)
 
 ## Security
 
