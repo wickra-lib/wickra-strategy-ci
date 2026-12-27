@@ -43,6 +43,19 @@ scope: incorrect backtest mathematics (a functional bug in the engine, not a
 vulnerability here) and advisories in third-party crates that are already tracked
 and triaged.
 
+## Verifying what you install
+
+The release workflow attests the crates, the wheels and sdist, the NuGet package, the
+jar and the C ABI archives, though not the CLI archive the GitHub Action downloads:
+
+```bash
+gh attestation verify <file> --repo wickra-lib/wickra-strategy-ci
+```
+
+See [Releases and supply chain](https://docs.wickra.org/Releases-and-Supply-Chain)
+for reading the answer, for the npm packages and the signed tag, and for how
+dependencies are chosen and audited.
+
 ## Vulnerability disclosure (VEX)
 
 This repository ships a machine-readable VEX record in
